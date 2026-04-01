@@ -1,0 +1,155 @@
+.bg-custom{
+     background-color: #6610f2
+}
+.navbar-nav li{
+     padding-left: 20px;
+     padding-right: 20px;
+}
+.gap{
+     padding-top: 80px;
+     padding-bottom: 80px;
+}
+
+body {
+    background: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Title animation */
+h2 {
+    animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Tree layout */
+.tree {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.tree ul {
+    padding-top: 20px;
+    position: relative;
+}
+
+.tree li {
+    float: left;
+    text-align: center;
+    list-style: none;
+    position: relative;
+    padding: 20px;
+}
+
+/* Animated lines */
+.tree li::before, .tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 20px;
+    border-top: 2px dashed #0d6efd;
+    animation: lineMove 2s infinite linear;
+}
+
+.tree li::before {
+    right: 50%;
+}
+
+.tree li::after {
+    left: 50%;
+    border-left: 2px dashed #0d6efd;
+}
+
+@keyframes lineMove {
+    0% { border-color: #0d6efd; }
+    50% { border-color: #6f42c1; }
+    100% { border-color: #0d6efd; }
+}
+
+/* Card style */
+.node {
+    padding: 15px 25px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    cursor: pointer;
+
+    background: linear-gradient(45deg, #0d6efd, #6f42c1);
+    box-shadow: 0 0 15px rgba(13,110,253,0.4);
+
+    animation: float 3s ease-in-out infinite;
+    transition: 0.4s;
+}
+
+/* Floating effect */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Glow pulse */
+.node:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(111,66,193,0.8);
+}
+
+/* Stagger animation */
+.delay1 { animation-delay: 0.3s; }
+.delay2 { animation-delay: 0.6s; }
+.delay3 { animation-delay: 0.9s; }
+.delay4 { animation-delay: 1.2s; }
+
+/* Fade in effect */
+.fadeIn {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container text-center">
+    <h2 class="mt-5">🚀 My Academic Journey</h2>
+
+    <div class="tree">
+        <ul>
+            <li>
+                <div class="node fadeIn delay1">SSLC</div>
+                <ul>
+                    <li>
+                        <div class="node fadeIn delay2">PUC</div>
+                        <ul>
+                            <li>
+                                <div class="node fadeIn delay3">BCA</div>
+                                <ul>
+                                    <li>
+                                        <div class="node fadeIn delay4">
+                                            Internship <br>
+                                            <small>Digisnare Technologies</small>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
